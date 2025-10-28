@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %> • Working Hours App</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="/" class="logo">WH App</a>
+      <ul>
+        <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a></li>
+        <li><a href="/services" class="<%= currentPath === '/services' ? 'active' : '' %>">Our Services</a></li>
+        <li><a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    <%- body %>
+  </main>
+  <footer class="site-footer">
+    <p>Available Mon–Fri, 09:00–17:00 (<code><%= process.env.TIMEZONE || 'America/Toronto' %></code>)</p>
+  </footer>
+</body>
+</html>
